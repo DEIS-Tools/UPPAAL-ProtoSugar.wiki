@@ -1,25 +1,26 @@
-This section explains how to use a released/pre-compiled version of ProtoSugar. If you want to compile the code yourself or contribute to the project, you should look at Section 3 instead.
+This section explains how to use a released/pre-compiled version of ProtoSugar. If you want to compile the code yourself or contribute to the project, you should look at [Section 3](https://github.com/DEIS-Tools/UPPAAL-ProtoSugar/wiki/3-Framework-structure) instead.
 
 
 ## 1.1 Prerequisites
 - Java 11 or later is required to run ProtoSugar.
-- ProtoSugar has been tested with "*UPPAAL 4.1.20-stratego-10*" and "*UPPAAL 4.1.20-stratego-11*", but as long as the UPPAAL engine's API and/or communication protocols do not change, ProtoSugar should keep working with future UPPAAL versions.
+- ProtoSugar has been tested with "*UPPAAL 4.1.20-stratego-11*" and "*UPPAAL 5.0.0-RC2", but as long as the UPPAAL engine's API and/or communication protocols do not change, ProtoSugar should keep working with future UPPAAL versions.
+- Some mappers make non-textual syntax additions (i.e., new model elements like locations, edges, etc.); this requires you to download a modified version of UPPAAL that supports these additions. Check [Section 2](https://github.com/DEIS-Tools/UPPAAL-ProtoSugar/wiki/2-Extensions) to see whether a custom UPPAAL build is needed for a mapper.
 
 
 ## 1.2 Installation and configuration
-Note that since all UPPAAL installations share the list of registered engines, configuring ProtoSugar once configures it for all UPPAAL installations.
+Note that since all UPPAAL installations share the same list of registered engines, configuring ProtoSugar once configures it for all UPPAAL installations.
 
 **1. Obtaining the software:** Download the latest release of ProtoSugar from the ["Releases" page](https://github.com/DEIS-Tools/UPPAAL-ProtoSugar/releases) on the ProtoSugar GitHub page. Save it in a central location that is independent of any one UPPAAL installation. This could be in "Documents", the "home" folder, on the "Desktop", the "Programs"-folder, or any other convenient place depending on your operating system.
 
 **2.1. Register ProtoSugar as UPPAAL engine:** Launch UPPAAL and go to the "Edit > Engines..."-menu. Click the "New Command"-button in the "Edit Engine Connections" pop-up and give the new command the title "ProtoSugar". Next, give it a command of the following pattern:
 
-- `java -jar [absolute/path/to/ProtoSugar.jar] -server [relative/path/to/server-program] -mappers [List of mappers]`
+- `java -jar [absolute/path/to/ProtoSugar.jar] -server [relative/path/to/server-program] -with-mappers [List of mappers]`
 
 I recommend using an absolute file-path to the ProtoSugar-jar and a relative path to the server file (Windows: `bin\server.exe`, Linux/Mac: `bin/server`). In this way, the GUI always uses the same version of ProtoSugar, but also always uses the "Bundled" server version that comes with each UPPAAL version/installation. Thus, ProtoSugar only ever needs to be updated in one place and  there will be no need to change the engine/command each time UPPAAL is updated.
 
-**2.2. Configure mappers:** To configure which mappers should be enabled, simply list the code-names (see Section 2) of the desired mappers – separated by spaces – after the `-mappers`-flag. An example of this is shown below:
+**2.2. Configure mappers:** To configure which mappers should be enabled, simply list the code-names (see [Section 2](https://github.com/DEIS-Tools/UPPAAL-ProtoSugar/wiki/2-Extensions)) of the desired mappers after the `-with-mappers`-flag. An example of this is shown below:
 
-- Example: `java -jar [...] -server [...] -mappers PaCha SeComp`
+- Example: `java -jar [...] -server [...] -with-mappers PaCha,AutoArr,AioComp`
 
 Press "Save" in the "Edit Engine Connections" pop-up.
 
