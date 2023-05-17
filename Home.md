@@ -7,7 +7,7 @@ ProtoSugar is a "middleware" that is integrated between the UPPAAL GUI and the U
 
 The above image depicts how an input model or query is intercepted by ProtoSugar and mapped. If the mapping succeeds, the result is sent to the engine, otherwise, errors are returned to the GUI. Next, the engine either returns a successful result or a list of errors, which are put through the mapping in "reverse order" to "back-map" them onto their "correct locations" in the original model (since the results and errors are generated based on the mapped model).
 
-**Wiki contents**
+**Wiki contents:**
 - "[1 Usage](https://github.com/DEIS-Tools/UPPAAL-ProtoSugar/wiki/1-Usage)": Describes how to download, install, and configure ProtoSugar.
 - "[2 Extensions](https://github.com/DEIS-Tools/UPPAAL-ProtoSugar/wiki/2-Extensions)": Shortly describes the mappers/extensions added by ProtoSugar.
   - Sections "2.X" describe mappers/extensions in more detail.
