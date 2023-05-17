@@ -4,7 +4,7 @@ This section explains how to use a released/pre-compiled version of ProtoSugar. 
 ## 1.1 Prerequisites
 - Java 11 or later is required to run ProtoSugar.
 - ProtoSugar has been tested with "*UPPAAL 4.1.20-stratego-11*" and "*UPPAAL 5.0.0-RC2", but as long as the UPPAAL engine's API and/or communication protocols do not change, ProtoSugar should keep working with future UPPAAL versions.
-- Some mappers make non-textual syntax additions (i.e., new model elements like locations, edges, etc.); this requires you to download a modified version of UPPAAL that supports these additions. Check [Section 2](https://github.com/DEIS-Tools/UPPAAL-ProtoSugar/wiki/2-Extensions) to see whether a custom UPPAAL build is needed for a mapper.
+- Some mappers make non-textual syntax additions (i.e., new model elements akin to locations, edges, etc.); this requires you to download a modified version of UPPAAL that supports these additions. Check [Section 2](https://github.com/DEIS-Tools/UPPAAL-ProtoSugar/wiki/2-Extensions) to see whether a custom UPPAAL build is needed for a mapper.
 
 
 ## 1.2 Installation and configuration
