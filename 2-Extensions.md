@@ -16,5 +16,6 @@ On this wiki, "_native [...]_" will refer to how the syntax or semantics in norm
   - Sub-templates have "entry" and "exit" locations (instead of an init-location) and can be merged into another sub-template or a normal template.
 - **(WIP) AioComp: All-in-One Composition** _(requires custom UPPAAL distibution)_
   - Adds sequential- and parallel-composition, where parallel components have the same structure as a UPPAAL model, but parameterized.
-    - The syntax and semantics for sequential have been changed compared to SeComp. Whereas SeComp merges two templates on locations, AioComp merges two templates on edges (two edges become one).
+    - The syntax and semantics for sequential have been changed compared to SeComp. Whereas SeComp merges two templates on locations (cut-on-location), AioComp merges two templates on edges (cut-on-edge). Thus, two edges become one instead of two locations becoming one.
+    - Also, AioComp merges sub-templates into their parent templates, whereas the old SeComp extension creates separate processes and synchronizes them. The approach in AioComp is more powerful and efficient.
   - Adds support for hierarchically declared "parallel components", "templates", and "sub-templates". Thus, a template declared under a parallel component can only be instantiated within an instance of that parallel component.
